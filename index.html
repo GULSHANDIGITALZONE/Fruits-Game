@@ -7,13 +7,13 @@
 <style>
   :root{ --cols:6; --rows:8; --gap:8px; --tile-size: min(68px, calc((100vmin - 40px)/var(--rows))); }
   *{box-sizing:border-box;font-family:Inter, system-ui, Arial, sans-serif}
-  body{ margin:0; min-height:100vh; display:flex; align-items:flex-start; justify-content:center; padding:18px; background:linear-gradient(180deg,#071025,#04101a); color:#e6eef8; }
+  body{ margin:0; min-height:100vh; display:flex; align-items:flex-start; justify-content:center; padding:18px; background:linear-gradient(180deg,#e74040,#9395f3,rgb(0, 255, 64)); color:#e6eef8; }
   .container{ display:flex; gap:18px; width:100%; max-width:1200px; align-items:flex-start; justify-content:center; }
   .panel{ width:300px; background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02)); padding:14px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.6); }
   h1{ margin:0 0 8px; font-size:18px }
   .score{ font-size:36px; font-weight:800; color:#ffe57f; text-align:center; margin:10px 0; }
   .meta{ display:flex; gap:8px; justify-content:space-between; margin-top:6px; }
-  button{ background:#1f2937; color:#e6eef8; border:1px solid rgba(255,255,255,0.03); padding:10px; border-radius:8px; cursor:pointer; font-weight:700; }
+  button{ background:#0256f1; color:#e6eef8; border:1px solid rgba(255,255,255,0.03); padding:10px; border-radius:8px; cursor:pointer; font-weight:700; }
   .small{ padding:8px; font-size:13px; }
   .board-wrap{ display:flex; flex-direction:column; gap:12px; align-items:center; }
   .board{ display:grid; grid-template-columns: repeat(var(--cols), var(--tile-size)); grid-template-rows: repeat(var(--rows), var(--tile-size)); gap:var(--gap); padding:12px; background:linear-gradient(180deg,#092032,#071826); border-radius:14px; box-shadow: 0 10px 30px rgba(2,6,23,0.7); user-select:none; touch-action: manipulation; }
@@ -28,7 +28,6 @@
   .stripe-v{ background-image: repeating-linear-gradient(180deg, rgba(255,255,255,0.35) 0 8%, transparent 8% 16%); opacity:0.9; transform: rotate(0deg); }
   .bomb-mark{ position:absolute; inset:12%; display:none; align-items:center; justify-content:center; font-size:20px; pointer-events:none; }
   .hud-row{ display:flex; gap:8px; justify-content:space-between; margin-top:8px; align-items:center; }
-  .note{ font-size:13px; color:rgba(230,238,248,0.75); margin-top:8px; }
   @media(max-width:880px){ body{padding:12px} .container{flex-direction:column; align-items:center} .panel{order:2;width:100%} }
 </style>
 </head>
@@ -36,8 +35,7 @@
 
 <div class="container">
   <div class="panel">
-    <h1>Emoji Fruits Crush — Fixed</h1>
-    <div style="font-size:13px;color:rgba(230,238,248,0.8)">Fruits should now be visible. Drag / Tap / Swipe supported.</div>
+    <h1 style="color: blue;">Function</h1>
 
     <div class="meta" style="margin-top:12px">
       <div>Level</div><div id="levelLabel">1</div>
@@ -63,13 +61,7 @@
       <button id="btnNextLevel" class="small">Next Level</button>
     </div>
 
-    <div class="note">
-      <ul style="margin:6px 0 0 18px;padding:0;color:rgba(230,238,248,0.75)">
-        <li>4-in-row → Striped candy (activates to clear row/column)</li>
-        <li>5-in-row → Color-bomb (swap with fruit to clear that fruit everywhere)</li>
-        <li>Combos: bomb+bomb, bomb+striped, striped+striped implemented</li>
-      </ul>
-    </div>
+   
   </div>
 
   <div class="board-wrap">
